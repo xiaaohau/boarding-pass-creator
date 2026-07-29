@@ -1186,9 +1186,8 @@
       updateVariablePreview();
     }
 
-    function todayIso(offsetDays = 0) {
+    function todayIso() {
       const date = new Date();
-      date.setDate(date.getDate() + offsetDays);
       const y = date.getFullYear();
       const m = String(date.getMonth() + 1).padStart(2, "0");
       const d = String(date.getDate()).padStart(2, "0");
@@ -1203,7 +1202,7 @@
           to: "HEL",
           airline: "AY",
           flight: "0132 ",
-          date: "2026-12-17",
+          date: todayIso(),
           cabin: "Y",
           seat: "064E",
           sequence: "0025 ",
@@ -1231,7 +1230,7 @@
         to: route.to,
         airline: route.airline,
         flight: route.flight,
-        date: todayIso(index),
+        date: todayIso(),
         cabin: "Y",
         seat: route.seat,
         sequence: String(index + 1).padStart(5, "0"),
